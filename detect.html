@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Crop - Crop Disease Detection</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<!-- Navigation Bar -->
+    <nav class="nav-bar">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+    </nav>
+<body>
+
+  <div class="page-wrapper">
+
+    <!-- Same Header as Page 1 -->
+    <header class="header">
+      <div class="logo-box">
+        <img src="gbpuat_logo.png" alt="GBPUAT Logo" class="logo">
+      </div>
+
+      <div class="college-info">
+        <h1>College of Technology, G.B.P.U.A.T.</h1>
+        <p>Dept. of Computer Engineering</p>
+      </div>
+
+      <div class="logo-box">
+        <img src="cot_logo.png" alt="College of Technology Logo" class="logo">
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <h2 class="welcome-heading">
+        Welcome, <span id="display-name">User</span>
+      </h2>
+
+      <!-- Crop Selection Box -->
+      <div class="selection-box">
+        <label for="crop-select" class="selection-label">
+          Select the Crop of your Choice
+        </label>
+
+        <select id="crop-select" name="crop" class="crop-dropdown">
+          <option value="">-- Choose a Crop --</option>
+          <option value="Apple">Apple</option>
+          <option value="Blueberry">Blueberry</option>
+          <option value="Cherry">Cherry</option>
+          <option value="Corn">Corn</option>
+          <option value="Grape">Grape</option>
+          <option value="Orange">Orange</option>
+          <option value="Peach">Peach</option>
+          <option value="Pepper bell">Pepper bell</option>
+          <option value="Potato">Potato</option>
+          <option value="Raspberry">Raspberry</option>
+          <option value="Soybean">Soybean</option>
+          <option value="Squash">Squash</option>
+          <option value="Strawberry">Strawberry</option>
+          <option value="Tomato">Tomato</option>
+        </select>
+
+        <!-- Hidden until a crop is selected -->
+        <div id="upload-section" class="upload-section">
+          <label for="crop-image" class="upload-label">
+            Upload a picture of <span id="selected-crop-name"></span>:
+          </label>
+
+          <input
+            type="file"
+            id="crop-image"
+            name="crop-image"
+            accept="image/*"
+            class="file-input"
+          >
+
+          <!-- Image Preview -->
+          <div id="preview-container" class="preview-container">
+            <img id="image-preview" src="#" alt="Uploaded Crop Preview">
+          </div>
+
+          <button type="button" id="predict-btn" class="predict-btn">
+            Detect Disease
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Simple Footer with Back Link -->
+    <footer class="credits">
+      <a href="index.html" class="back-link">&larr; Back to Home</a>
+    </footer>
+
+  </div>
+
+  <!-- JavaScript to handle Name, Crop Selection, and Image Preview -->
+  <script>
+    // 1. Get the user's name from the previous page's URL
+    const params = new URLSearchParams(window.location.search);
+    const userName = params.get("username");
+    if (userName && userName.trim() !== "") {
+      document.getElementById("display-name").textContent = userName.trim();
+    }
+
+    // 2. Show upload option when a crop is selected
+    const cropSelect = document.getElementById("crop-select");
+    const uploadSection = document.getElementById("upload-section");
+    const selectedCropName = document.getElementById("selected-crop-name");
+    const fileInput = document.getElementById("crop-image");
+    const previewContainer = document.getElementById("preview-container");
+    const imagePreview = document.getElementById("image-preview");
+
+    cropSelect.addEventListener("change", function () {
+      const chosenCrop = cropSelect.value;
+
+      if (chosenCrop !== "") {
+        selectedCropName.textContent = chosenCrop;
+        uploadSection.style.display = "block";
+      } else {
+        uploadSection.style.display = "none";
+        fileInput.value = "";
+        previewContainer.style.display = "none";
+      }
+    });
+
+    // 3. Show a preview of the uploaded image
+    fileInput.addEventListener("change", function () {
+      const file = fileInput.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          imagePreview.src = e.target.result;
+          previewContainer.style.display = "block";
+        };
+        reader.readAsDataURL(file);
+      } else {
+        previewContainer.style.display = "none";
+      }
+    });
+  </script>
+
+</body>
+</html>

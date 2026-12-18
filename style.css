@@ -1,0 +1,367 @@
+/* Basic Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4f6f4;
+  color: #222222;
+  line-height: 1.6;
+  padding: 25px 15px;
+}
+
+/* Main Centered Container */
+.page-wrapper {
+  max-width: 900px;
+  min-height: 90vh;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border: 1px solid #d4dcd4;
+  border-radius: 6px;
+  padding: 30px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* Header with Logos on Left & Right */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #2e5a36;
+  gap: 15px;
+}
+
+.logo-box {
+  width: 95px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.logo {
+  max-width: 85px;
+  max-height: 85px;
+  height: auto;
+  object-fit: contain;
+}
+
+.college-info {
+  text-align: center;
+  flex-grow: 1;
+}
+
+.college-info h1 {
+  font-size: 24px;
+  color: #1f3d24;
+  margin-bottom: 4px;
+  letter-spacing: 0.3px;
+}
+
+.college-info p {
+  font-size: 16px;
+  color: #444444;
+  font-weight: bold;
+}
+
+/* Main Content Area */
+.main-content {
+  text-align: center;
+  padding: 50px 10px;
+}
+
+.project-title {
+  font-size: 26px;
+  color: #222222;
+  margin-bottom: 45px;
+  font-weight: bold;
+}
+
+/* Welcome & Name Input Box */
+.user-box {
+  display: inline-block;
+  background-color: #f9fbf9;
+  border: 1px solid #cfd8cf;
+  border-radius: 5px;
+  padding: 25px 35px;
+}
+
+.user-box h3 {
+  font-size: 20px;
+  color: #2e5a36;
+  margin-bottom: 16px;
+}
+
+.name-form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.name-form label {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.name-form input[type="text"] {
+  padding: 8px 12px;
+  font-size: 15px;
+  border: 1px solid #aaaaaa;
+  border-radius: 4px;
+  width: 220px;
+  outline: none;
+}
+
+.name-form input[type="text"]:focus {
+  border-color: #2e5a36;
+}
+
+.name-form button {
+  padding: 8px 18px;
+  font-size: 15px;
+  background-color: #2e5a36;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.name-form button:hover {
+  background-color: #234629;
+}
+
+/* Footer / Team & Guidance Section */
+.credits {
+  text-align: center;
+  padding-top: 20px;
+  border-top: 1px solid #dddddd;
+}
+
+.team-section {
+  margin-bottom: 20px;
+}
+
+.team-section h4 {
+  font-size: 16px;
+  color: #1f3d24;
+  margin-bottom: 8px;
+}
+
+.team-table {
+  margin: 0 auto;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.team-table td {
+  padding: 2px 12px;
+}
+
+.member-name {
+  text-align: left;
+}
+
+.member-id {
+  text-align: right;
+  color: #555555;
+}
+
+.guidance-section {
+  font-size: 15px;
+  color: #333333;
+}
+
+.guide-name {
+  font-weight: bold;
+}
+
+.guide-dept {
+  font-size: 14px;
+  color: #555555;
+}
+/* ===== Page 2 (detect.html) Styles ===== */
+
+.welcome-heading {
+  font-size: 24px;
+  color: #1f3d24;
+  margin-bottom: 30px;
+}
+
+.selection-box {
+  display: inline-block;
+  width: 100%;
+  max-width: 500px;
+  background-color: #f9fbf9;
+  border: 1px solid #cfd8cf;
+  border-radius: 5px;
+  padding: 30px 35px;
+  text-align: center;
+}
+
+.selection-label {
+  display: block;
+  font-size: 18px;
+  font-weight: bold;
+  color: #222222;
+  margin-bottom: 14px;
+}
+
+.crop-dropdown {
+  width: 100%;
+  max-width: 300px;
+  padding: 10px 12px;
+  font-size: 15px;
+  border: 1px solid #aaaaaa;
+  border-radius: 4px;
+  background-color: #ffffff;
+  color: #222222;
+  outline: none;
+  cursor: pointer;
+}
+
+.crop-dropdown:focus {
+  border-color: #2e5a36;
+}
+
+/* Upload Section (Hidden by default) */
+.upload-section {
+  display: none;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid #d4dcd4;
+}
+
+.upload-label {
+  display: block;
+  font-size: 16px;
+  font-weight: bold;
+  color: #2e5a36;
+  margin-bottom: 12px;
+}
+
+.file-input {
+  display: block;
+  margin: 0 auto 18px auto;
+  font-size: 14px;
+}
+
+.preview-container {
+  display: none;
+  margin: 15px auto 20px auto;
+}
+
+.preview-container img {
+  max-width: 240px;
+  max-height: 240px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  padding: 4px;
+  background-color: #ffffff;
+}
+
+.predict-btn {
+  padding: 9px 22px;
+  font-size: 15px;
+  background-color: #2e5a36;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.predict-btn:hover {
+  background-color: #234629;
+}
+
+.back-link {
+  font-size: 14px;
+  color: #2e5a36;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+/* ===== Navigation Bar ===== */
+
+.nav-bar {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  padding: 12px 0;
+  border-bottom: 1px solid #d4dcd4;
+  background-color: #f9fbf9;
+}
+
+.nav-bar a {
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: bold;
+  color: #333333;
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.nav-bar a:hover {
+  color: #2e5a36;
+  background-color: #eaf1ea;
+}
+
+.nav-bar a.active {
+  color: #ffffff;
+  background-color: #2e5a36;
+}
+
+/* ===== About Page (about.html) Styles ===== */
+
+.about-content {
+  padding: 30px 15px;
+  text-align: left;
+}
+
+.about-title {
+  font-size: 24px;
+  color: #1f3d24;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.about-section {
+  margin-bottom: 22px;
+}
+
+.about-section h3 {
+  font-size: 17px;
+  color: #2e5a36;
+  margin-bottom: 8px;
+  border-left: 3px solid #2e5a36;
+  padding-left: 10px;
+}
+
+.about-section p {
+  font-size: 15px;
+  color: #2c2c2c;
+  text-align: justify;
+  line-height: 1.7;
+  padding-left: 13px;
+}
+
+.steps-list {
+  font-size: 15px;
+  color: #2c2c2c;
+  line-height: 1.7;
+  margin-left: 32px;
+  text-align: justify;
+}
+
+.steps-list li {
+  margin-bottom: 6px;
+}
